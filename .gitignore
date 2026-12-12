@@ -1,5 +1,7 @@
-# Originale bleiben nur lokal (1,6 GB); ins Repo kommen nur die Webfassungen unter seite/alben/.
+# Originale bleiben nur lokal (1,6 GB); ins Repo kommen nur die Webfassungen unter seite/alben/
 Bilder/
+# Neue Alben aus eingang/ bleiben lokal (übernommen wird über album-neu.mjs) – analog Rezepte
+eingang/
 .DS_Store
 *.webloc
 __pycache__/
