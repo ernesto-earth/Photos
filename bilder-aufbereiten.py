@@ -10,7 +10,7 @@ Regeln:
   (Ordner "images", "assets"). Andere Formate (TIFF, RAW, Video, PDF) werden ignoriert.
 - Reihenfolge im Album: nach Dateiname. Reihenfolge der Alben: neuestes Jahr zuerst.
 - Ausgabe: seite/alben/<album>/gross/<foto>.jpg (2000 px) und …/klein/<foto>.jpg (640 px),
-  gedreht nach EXIF und OHNE Metadaten (kein GPS, keine Kameradaten). Dazu seite/alben.json.
+  gedreht nach EXIF, Farben in sRGB umgerechnet und OHNE Metadaten (kein GPS, keine Kameradaten). Dazu seite/alben.json.
 """
 import json
 import os
@@ -20,7 +20,11 @@ import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
 
-from PIL import Image, ImageOps
+import io
+
+from PIL import Image, ImageCms, ImageOps
+
+SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))
 
 BASIS = os.path.dirname(os.path.abspath(__file__))
 QUELLE = os.path.join(BASIS, "Bilder")
@@ -70,11 +74,27 @@ def aufnahmezeit(bild):
         return None
 
 
+def nach_srgb(bild):
+    """Farben ins sRGB umrechnen. Das Profil (Adobe RGB, Display P3 …) wird nicht mitgespeichert –
+    ohne Umrechnung sähen solche Fotos im Browser blass aus."""
+    icc = bild.info.get("icc_profile")
+    if icc:
+        try:
+            quelle = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            if ImageCms.getProfileDescription(quelle).strip().startswith("sRGB"):
+                return bild.convert("RGB")  # schon sRGB – nichts umzurechnen
+            return ImageCms.profileToProfile(bild, quelle, SRGB,
+                                             renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode="RGB")
+        except (ImageCms.PyCMSError, OSError, ValueError) as fehler:
+            print(f"  Hinweis: Farbprofil nicht umrechenbar ({fehler}) – Farben unverändert", file=sys.stderr)
+    return bild.convert("RGB")
+
+
 def verarbeiten(auftrag):
     quelle, ziele = auftrag
     with Image.open(quelle) as bild:
         zeit = aufnahmezeit(bild)
-        bild = ImageOps.exif_transpose(bild).convert("RGB")
+        bild = nach_srgb(ImageOps.exif_transpose(bild))
         breite, hoehe = bild.size
         for art, (kante, qualitaet) in GROESSEN.items():
             kopie = bild.copy()

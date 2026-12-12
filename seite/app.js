@@ -6,7 +6,8 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pfad = (a, f, art) => `alben/${a.id}/${art}/${f.datei}.jpg`;
   const anzahl = n => n === 1 ? '1 Foto' : `${n} Fotos`;
-  let alben = [], aktuell = null, index = 0, zuletzt = null;
+  let alben = [], aktuell = null, index = 0;
+  let ausAlbum = false; // Großansicht per Klick im Album geöffnet → Schließen geht im Verlauf zurück
 
   function kopf(aktiv) {
     if (aktiv) $('nav-alle').setAttribute('aria-current', 'page'); else $('nav-alle').removeAttribute('aria-current');
@@ -57,18 +58,25 @@
     for (const d of [1, -1]) new Image().src = pfad(aktuell, aktuell.fotos[(index + d + aktuell.fotos.length) % aktuell.fotos.length], 'gross');
   }
   const gehe = d => { zeigen(index + d); history.replaceState(null, '', `#/${aktuell.id}/${aktuell.fotos[index].datei}`); };
-  const schliessen = () => { location.hash = `#/${aktuell.id}`; };
+  // Offener Leuchtkasten: Seite dahinter sperren (kein Scrollen, Tab bleibt in der Großansicht)
+  function leuchtkasten(offen) {
+    lk.hidden = !offen;
+    document.body.style.overflow = offen ? 'hidden' : '';
+    for (const el of document.querySelectorAll('.topbar, main, .foot')) el.inert = offen;
+  }
+  const schliessen = () => { if (ausAlbum) history.back(); else location.hash = `#/${aktuell.id}`; };
 
   function route() {
     const [aid, fid] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
     const a = alben.find(x => x.id === aid);
-    if (!a) { lk.hidden = true; aktuell = null; return uebersicht(); }
+    const imAlbum = aktuell === a && lk.hidden && !!inhalt.querySelector('.raster');
+    if (!a) { leuchtkasten(false); ausAlbum = false; aktuell = null; return uebersicht(); }
     if (aktuell !== a || !inhalt.querySelector('.raster')) { aktuell = a; album(a); if (!fid) scrollTo(0, 0); }
     const i = fid ? a.fotos.findIndex(f => f.datei === fid) : -1;
-    if (i >= 0) { zuletzt = zuletzt || document.activeElement; lk.hidden = false; document.body.style.overflow = 'hidden'; zeigen(i); $('lk-zu').focus(); }
+    if (i >= 0) { if (lk.hidden) ausAlbum = imAlbum; leuchtkasten(true); zeigen(i); $('lk-zu').focus(); }
     else if (!lk.hidden) {
-      lk.hidden = true; document.body.style.overflow = '';
-      inhalt.querySelectorAll('.raster a')[index]?.focus({ preventScroll: false }); zuletzt = null;
+      leuchtkasten(false); ausAlbum = false;
+      inhalt.querySelectorAll('.raster a')[index]?.focus();
     }
   }
 
