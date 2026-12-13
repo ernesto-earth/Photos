@@ -5,21 +5,22 @@ Alleinige aktuelle Statusquelle dieses registrierten Projekts.
 | Feld | Wert |
 |---|---|
 | Projekt | Photos |
-| Arbeitsstatus | aktiv; COS-052 live – main und prod inhaltlich auf demselben Stand (48589fb). |
-| Letzte Statusaktualisierung | 2026-12-13T12:19:07+01:00 |
-| Zuletzt erledigt | 13.12.2026: COS-052 live – Titelbild von „Sonstiges“ auf Foto img-1291 (Nr. 11) gesetzt, direkt live per E-045, Commit 48589fb. |
+| Arbeitsstatus | aktiv; COS-053 live – main und prod inhaltlich auf demselben Stand (32db1e7). |
+| Letzte Statusaktualisierung | 2026-12-13T12:29:52+01:00 |
+| Zuletzt erledigt | 13.12.2026: COS-053 live – Titelbild von „Antiparos 2021“ auf Foto p1000471 (Nr. 14) gesetzt, direkt live per E-045, Commit 32db1e7. |
 | Nächster Schritt | Kein offener Schritt – alles Beauftragte ist erledigt. |
 | Offene Entscheidung | keine |
-| Inhaltsstand | veröffentlicht: 10 Alben mit 178 Fotos aus Bilder/ (COS-052: Titelbild für „Sonstiges“ auf img-1291 gesetzt), Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
-| Prüfstand | geprüft: Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos); Deploy-Action 49102896051 erfolgreich, Prod HTTP 200, version.json bestätigt 48589fb. |
-| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus 48589fb (Branch prod); Vorprod https://www.heger.earth/vorprod/photos/. |
+| Inhaltsstand | veröffentlicht: 10 Alben mit 178 Fotos aus Bilder/ (COS-053: Titelbild für „Antiparos 2021“ auf p1000471 gesetzt), Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
+| Prüfstand | geprüft: Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos); Deploy-Action 49103917716 erfolgreich, Prod HTTP 200, version.json bestätigt 32db1e7. |
+| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus 32db1e7 (Branch prod); Vorprod https://www.heger.earth/vorprod/photos/. |
 | Site-Projekt-ID | GitHub ernesto-earth/photos |
-| Site-Version | Commit 48589fb / 2026-12-13T11:17:27.981Z (Prod) |
+| Site-Version | Commit 32db1e7 / 2026-12-13T11:28:26.247Z (Prod) |
 | Site-URL | http://heger.earth/photos/ |
 | Zuletzt aktualisiert durch | Hermes |
 
 ## Belege
 
+- 13.12.2026: COS-053 live (Hermes): Titelbild von Album „Antiparos 2021“ (Album-ID 2021-antiparos, Ordner „2021 Antiparos“) auf Foto p1000471 (Nr. 14, P1000471.jpeg) gesetzt – `python3 fotos.py titelbild 2021-antiparos p1000471` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2021 Antiparos/_titelbild.txt enthält jetzt „P1000471.jpeg“; zuvor hatte das Album kein Titelbild). Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos, 82 MB). Commit 32db1e7 direkt live per E-045 (prod → 32db1e7), Deploy-Action 49103917716 success, Prod HTTP 200, version.json bestätigt 32db1e75c9de613ec8b7dcedd5e820c0b03e61fb (deployed_at 2026-12-13T11:28:26.247Z). Bestätigt in seite/alben.json: 2021-antiparos → titelbild p1000471 bei 14 Fotos (Titelbilder jetzt bei 2020-weihnacht, 2021-antiparos, 2021-bibione, 2025-anja, 2026-erstkommunion und sonst). Album-Link: http://heger.earth/photos/#/2021-antiparos.
 - 13.12.2026: COS-052 live (Hermes): Titelbild von Album „Sonstiges“ (Album-ID sonst, Ordner „sonst“) auf Foto img-1291 (Nr. 11, IMG_1291.jpg) gesetzt – `python3 fotos.py titelbild sonst img-1291` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/sonst/_titelbild.txt enthält jetzt „IMG_1291.jpg“, zuvor gab es für „Sonstiges“ kein Titelbild). Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos, 82 MB). Commit 48589fb direkt live per E-045 (prod → 48589fb), Deploy-Action 49102896051 success, Prod HTTP 200, version.json bestätigt 48589fb6db0c36722f8d74fb2c0fcfcd349a4d29 (deployed_at 2026-12-13T11:17:27.981Z). Live-alben.json bestätigt: sonst → titelbild img-1291 bei 17 Fotos (Titelbilder jetzt bei 2020-weihnacht, 2021-bibione, 2025-anja, 2026-erstkommunion und sonst). Album-Link: http://heger.earth/photos/#/sonst.
 - 13.12.2026: COS-051 live (Hermes): Titelbild von Album „Anja 2025“ (Album-ID 2025-anja, Ordner „2025 Anja“) auf Foto anja-2006 (Nr. 12, Anja 2006.jpeg) gesetzt – `python3 fotos.py titelbild 2025-anja anja-2006` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2025 Anja/_titelbild.txt enthält jetzt „Anja 2006.jpeg“). Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos). Commit 570eeb9 direkt live per E-045 (prod → 570eeb9), Deploy-Action 49100569813 success, Prod HTTP 200, version.json bestätigt 570eeb9510f786b2ab141183f79717de30af323f (deployed_at 2026-12-13T10:52:17Z). Live-alben.json bestätigt: 2025-anja → titelbild anja-2006 bei 37 Fotos (Titelbilder jetzt bei 2020-weihnacht, 2021-bibione, 2025-anja und 2026-erstkommunion). Album-Link: http://heger.earth/photos/#/2025-anja.
 - 13.12.2026: COS-050 live (Hermes): Titelbild von Album „Weihnacht 2020“ (Album-ID 2020-weihnacht, Ordner „2020 Weihnacht“) auf Foto dsc-9926 (Nr. 3, DSC_9926.jpg) gesetzt – `python3 fotos.py titelbild 2020-weihnacht dsc-9926` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2020 Weihnacht/_titelbild.txt enthält jetzt DSC_9926.jpg, zuvor dsc-9938 aus COS-047). Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos). Commit 9049b4e direkt live per E-045 (prod → 9049b4e), Deploy-Action 49099205214 success, Prod HTTP 200, version.json bestätigt 9049b4ebc7eb8eea904d5d8f2d918f1cf55f3f00 (deployed_at 2026-12-13T10:37:19Z). Live-alben.json bestätigt: 2020-weihnacht → titelbild dsc-9926 bei 13 Fotos. Album-Link: http://heger.earth/photos/#/2020-weihnacht.
