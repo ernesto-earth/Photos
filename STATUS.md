@@ -5,9 +5,9 @@ Alleinige aktuelle Statusquelle dieses registrierten Projekts.
 | Feld | Wert |
 |---|---|
 | Projekt | Photos |
-| Arbeitsstatus | aktiv; Vorprod (heger.earth/vorprod/photos/) und Prod (heger.earth/photos/) live aus e42a7d3. |
-| Letzte Statusaktualisierung | 2026-12-13T07:34:01+01:00 |
-| Zuletzt erledigt | 13.12.2026: e42a7d3 auf Anweisung Ernestos nach prod freigegeben – Farbkorrektur (99 Fotos nach sRGB), Großansicht-Korrekturen, veroeffentlichen.sh wartet bis 20 Min. |
+| Arbeitsstatus | aktiv; Prod (heger.earth/photos/) liefert die Seite aus e42a7d3; main und prod auf demselben Stand. |
+| Letzte Statusaktualisierung | 2026-12-13T08:29:55+01:00 |
+| Zuletzt erledigt | 13.12.2026: E-045 eingebaut – reiner Inhalt (z. B. neues Album) geht mit ./veroeffentlichen.sh direkt live; Skriptänderung 72cf7e4 freigegeben. |
 | Nächster Schritt | Kein offener Schritt – alles Beauftragte ist erledigt. |
 | Offene Entscheidung | keine |
 | Inhaltsstand | geprüft: 10 Alben mit 226 Fotos aus Bilder/, Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
