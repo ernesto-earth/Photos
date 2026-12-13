@@ -171,7 +171,8 @@ token="${COS_GIT_TOKEN:-${GITHUB_TOKEN:-}}"
 deploy="nicht geprüft (kein Token)"
 if [ -n "$token" ]; then
   deploy="keine Action ausgelöst (nur Dateien außerhalb der Seite geändert)"
-  for i in $(seq 1 40); do
+  # Bis zu 20 Minuten warten: neue oder geänderte Fotos brauchen beim Hochladen oft länger als 7 Minuten.
+  for i in $(seq 1 120); do
     [ "$nur_pruefen" = 1 ] && [ "$i" = 1 ] || sleep 10
     json=$(curl -fsS -H "Authorization: Bearer $token" -H "Accept: application/vnd.github+json" \
       "https://api.github.com/repos/$REPO/actions/runs?head_sha=$sha&branch=$ZIEL_BRANCH&per_page=1" 2>/dev/null) || continue
