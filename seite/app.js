@@ -22,7 +22,7 @@
     for (const a of alben) {
       const j = a.jahr ?? 'Sonstiges';
       if (j !== jahr) { html += `${jahr === undefined ? '' : '</div>'}<h2 class="jahr">${esc(j)}</h2><div class="grid">`; jahr = j; }
-      html += `<a class="card" href="#/${a.id}"><img loading="lazy" src="${pfad(a, a.fotos[0], 'klein')}" alt="">
+      html += `<a class="card" href="#/${a.id}"><img loading="lazy" src="${pfad(a, a.fotos.find(f => f.datei === a.titelbild) || a.fotos[0], 'klein')}" alt="">
         <div class="card-body"><span class="lbl">${esc(a.jahr ?? 'Album')}</span><b>${esc(a.titel)}</b>
         <span class="facts">${anzahl(a.fotos.length)}</span></div></a>`;
     }

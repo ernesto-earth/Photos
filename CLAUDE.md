@@ -18,9 +18,9 @@ Deshalb: Webfassungen nie mit Metadaten (GPS) veröffentlichen – `seite-pruefe
   (Vorlage `eingang/_vorlage/`), dann `node album-neu.mjs eingang/<Ordner> --probe` und ohne `--probe` übernehmen –
   verschiebt nach `Bilder/<Ordner>/`, ergänzt bestehende Alben, überschreibt keine Originale, Quelle wandert nach
   `eingang/erledigt/`. Danach `./veroeffentlichen.sh "Album … ergänzt"` – reiner Inhalt, geht direkt live (E-045).
-- **Aufträge aus dem Cockpit** (Projekt Photos → „Was soll passieren?“): Entfernen, Drehen, Umbenennen, Album entfernen
+- **Aufträge aus dem Cockpit** (Projekt Photos → „Was soll passieren?“): Entfernen, Drehen, Umbenennen, Album entfernen, Titelbild
   über `python3 fotos.py …` (Tests: `python3 test_fotos.py`), neue Fotos über `album-neu.mjs`. Ablauf in `.hermes.md`.
-  Nichts wird endgültig gelöscht (`Bilder/_entfernt/`), Drehen ändert das Original nicht (`Bilder/<Album>/_drehen.json`).
+  Nichts wird endgültig gelöscht (`Bilder/_entfernt/`), Drehen ändert das Original nicht (`Bilder/<Album>/_drehen.json`), das Titelbild steht in `_titelbild.txt`.
 - Webfassungen: Farben werden nach sRGB umgerechnet (Adobe RGB/P3 sonst blass), danach alle Metadaten entfernt.
 - Oberfläche: `seite/index.html`, `seite/app.js`, `seite/style.css` – statisch, ohne Build, ohne Bibliotheken; Stil wie die
   anderen heger.earth-Seiten (dunkle Kopfleiste mit Cockpit-Knopf, Schriftzug FAMILIEN ALBUM, Barlow Condensed in `seite/fonts/`).

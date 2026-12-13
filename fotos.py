@@ -6,6 +6,7 @@
     python3 fotos.py drehen <album> rechts|links|180 <foto>… [--probe]
     python3 fotos.py umbenennen <album> "<Jahr> <Titel>" [--probe]
     python3 fotos.py album-entfernen <album> [--probe]
+    python3 fotos.py titelbild <album> <foto> [--probe]           Foto für die Übersicht festlegen
 
 <album> und <foto> sind die Kennungen der Seite (z. B. 2025-anja, dsc02216 – wie in der Adresse
 heger.earth/photos/#/2025-anja/dsc02216). Neue Alben und neue Fotos: node album-neu.mjs (siehe .hermes.md).
@@ -90,6 +91,19 @@ def drehen_schreiben(ordner, daten):
         os.remove(p)
 
 
+def titelbild_lesen(ordner):
+    return A.titelbild(os.path.join(A.QUELLE, ordner))
+
+
+def titelbild_schreiben(ordner, rel):
+    p = os.path.join(A.QUELLE, ordner, A.TITELBILD)
+    if rel:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(rel + "\n")
+    elif os.path.exists(p):
+        os.remove(p)
+
+
 def name_pruefen(name):
     name = " ".join(name.split())
     m = re.match(r"^(\d{4})(?: (.+))?$", name)
@@ -135,8 +149,13 @@ def cmd_entfernen(args, probe):
         ziel = verschieben(q, os.path.join(ENTFERNT, ordner, rel), probe)
         gedreht.pop(rel, None)
         print(f"  {k}: {rel} → {os.path.relpath(ziel, BASIS)}")
+    entfernt_titel = titelbild_lesen(ordner) in {os.path.relpath(q, basis) for _, q in liste}
+    if entfernt_titel:
+        print("  Das Titelbild wird entfernt – die Übersicht zeigt dann wieder das erste Foto.")
     if not probe:
         drehen_schreiben(ordner, gedreht)
+        if entfernt_titel:
+            titelbild_schreiben(ordner, None)
     return f"{len(liste)} Foto(s) aus „{beschreibung(ordner)}“ {'würden ' if probe else ''}entfernt (nach Bilder/_entfernt/)"
 
 
@@ -183,8 +202,23 @@ def cmd_album_entfernen(args, probe):
     return f"Album „{beschreibung(ordner)}“ ({n} Fotos) {'würde ' if probe else ''}entfernt (nach Bilder/_entfernt/)"
 
 
+def cmd_titelbild(args, probe):
+    if len(args) != 2:
+        raise Fehler("Aufruf: titelbild <album> <foto>")
+    ordner = album(args[0])
+    (k, q), = fotos(ordner, [args[1]])
+    rel = os.path.relpath(q, os.path.join(A.QUELLE, ordner))
+    erstes = A.album_fotos(ordner)
+    erstes = sorted(erstes, key=lambda f: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", f[0])])[0][0]
+    if not probe:
+        titelbild_schreiben(ordner, None if k == erstes else rel)   # erstes Foto = Standard, keine Datei nötig
+    print(f"  Titelbild: {k} ({rel})")
+    return f"Titelbild von „{beschreibung(ordner)}“ {'würde ' if probe else ''}auf {k} gesetzt"
+
+
 BEFEHLE = {"liste": cmd_liste, "entfernen": cmd_entfernen, "drehen": cmd_drehen,
-           "umbenennen": cmd_umbenennen, "album-entfernen": cmd_album_entfernen}
+           "umbenennen": cmd_umbenennen, "album-entfernen": cmd_album_entfernen,
+           "titelbild": cmd_titelbild}
 
 
 def main(argv):

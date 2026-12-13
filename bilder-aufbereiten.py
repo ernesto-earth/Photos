@@ -12,6 +12,7 @@ Regeln:
 - Ordner, die mit "_" beginnen (z. B. Bilder/_entfernt/), sind keine Alben und erscheinen nicht.
 - Drehungen stehen in Bilder/<Album>/_drehen.json ({"<Datei relativ zum Album>": 90|180|270}, im Uhrzeigersinn);
   das Original bleibt unverändert. Gepflegt von fotos.py (Aufträge aus dem Cockpit).
+- Titelbild für die Übersicht: Bilder/<Album>/_titelbild.txt (Datei relativ zum Album); ohne Angabe das erste Foto.
 - Ausgabe: seite/alben/<album>/gross/<foto>.jpg (2000 px) und …/klein/<foto>.jpg (640 px),
   gedreht nach EXIF, Farben in sRGB umgerechnet und OHNE Metadaten (kein GPS, keine Kameradaten). Dazu seite/alben.json.
 """
@@ -69,6 +70,16 @@ def fotos_im_album(ordner):
 
 
 DREHEN = "_drehen.json"
+TITELBILD = "_titelbild.txt"
+
+
+def titelbild(ordner):
+    """Relativer Pfad des gewählten Titelbilds oder None."""
+    p = os.path.join(ordner, TITELBILD)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return f.read().strip() or None
 
 
 def drehungen(ordner):
@@ -157,9 +168,12 @@ def main():
         aid = kennung(ordner)
         name, jahr = titel(ordner)
         drehen = drehungen(pfad)
+        titel_rel, titel_datei = titelbild(pfad), None
         fotos = []
         for datei, q in album_fotos(ordner):
             grad = drehen.get(os.path.relpath(q, pfad), 0)
+            if titel_rel and os.path.relpath(q, pfad) == titel_rel:
+                titel_datei = datei
             ziele = {art: os.path.join(ZIEL, aid, art, datei + ".jpg") for art in GROESSEN}
             behalten.update(ziele.values())
             frisch = all(os.path.exists(z) and os.path.getmtime(z) >= os.path.getmtime(q) for z in ziele.values())
@@ -172,7 +186,10 @@ def main():
                 eintrag["grad"] = grad
             fotos.append(eintrag)
         if fotos:
-            alben.append({"id": aid, "ordner": ordner, "titel": name, "jahr": jahr, "fotos": fotos})
+            eintrag_album = {"id": aid, "ordner": ordner, "titel": name, "jahr": jahr, "fotos": fotos}
+            if titel_datei:
+                eintrag_album["titelbild"] = titel_datei
+            alben.append(eintrag_album)
 
     print(f"{len(alben)} Alben, {sum(len(a['fotos']) for a in alben)} Fotos, {len(auftraege)} zu verarbeiten")
     with ProcessPoolExecutor() as pool:

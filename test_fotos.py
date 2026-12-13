@@ -93,6 +93,29 @@ class FotosTest(unittest.TestCase):
         self.assertIn("2024-anja-co", idx); self.assertNotIn("2025-anja", idx)
         self.assertEqual(idx["2024-anja-co"]["titel"], "Anja & Co")
 
+    def test_titelbild(self):
+        rc, out = self.lauf("fotos.py", "titelbild", "2025-anja", "img-2")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(open(os.path.join(self.d, "Bilder/2025 Anja/_titelbild.txt")).read().strip(), "IMG_2.JPG")
+        self.lauf("bilder-aufbereiten.py")
+        self.assertEqual(self.index()["2025-anja"]["titelbild"], "img-2")
+        self.assertNotIn("titelbild", self.index()["2026-11"])
+        # Umbenennen nimmt das Titelbild mit
+        self.lauf("fotos.py", "umbenennen", "2025-anja", "2024 Anja")
+        self.lauf("bilder-aufbereiten.py")
+        self.assertEqual(self.index()["2024-anja"]["titelbild"], "img-2")
+        # Titelbild entfernen → zurück zum ersten Foto
+        rc, out = self.lauf("fotos.py", "entfernen", "2024-anja", "img-2")
+        self.assertIn("Titelbild wird entfernt", out)
+        self.lauf("bilder-aufbereiten.py")
+        self.assertNotIn("titelbild", self.index()["2024-anja"])
+        # erstes Foto wählen = Standard, keine Datei
+        self.lauf("fotos.py", "titelbild", "2024-anja", "img-1-2")
+        self.lauf("fotos.py", "titelbild", "2024-anja", "img-1")
+        self.assertFalse(os.path.exists(os.path.join(self.d, "Bilder/2024 Anja/_titelbild.txt")))
+        rc, out = self.lauf("fotos.py", "titelbild", "2024-anja", "gibtsnicht")
+        self.assertEqual(rc, 1)
+
     def test_album_entfernen(self):
         rc, out = self.lauf("fotos.py", "album-entfernen", "2026-11")
         self.assertEqual(rc, 0, out)
