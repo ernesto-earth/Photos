@@ -89,13 +89,14 @@ jobs:
           set -euo pipefail
           server=$(echo "$FTP_SERVER" | tr -d '[:space:]')
           ziel="${FTP_WEBROOT}${PREFIX}${SITE}"
-          # Fotos: nur neue oder in der Größe geänderte Dateien (im frischen Checkout sind alle Zeitstempel neu).
+          # Fotos: nur neue oder in der Größe geänderte Dateien (im frischen Checkout sind alle Zeitstempel neu);
+          # was in seite/alben/ nicht mehr steht (entfernte Fotos, umbenannte Alben), wird auf dem Server gelöscht.
           # Danach die kleinen Seitendateien immer vollständig.
           lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:passive-mode true; \
             set net:max-retries 3; set net:timeout 30; \
             open --env-password -u $FTP_USERNAME -p $FTP_PORT $server; \
             mkdir -p -f $ziel/alben; \
-            mirror --reverse --ignore-time --no-perms --parallel=4 seite/alben/ $ziel/alben/; \
+            mirror --reverse --delete --ignore-time --no-perms --parallel=4 seite/alben/ $ziel/alben/; \
             mirror --reverse --verbose --no-perms --exclude ^alben/ seite/ $ziel/; bye"
 
       - name: Prüfen, ob die Seite erreichbar ist
