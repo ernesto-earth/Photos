@@ -14,6 +14,11 @@ Deshalb: Webfassungen nie mit Metadaten (GPS) veröffentlichen – `seite-pruefe
   Dateiname, Alben nach Jahr (neueste zuerst), Ordner ohne Jahr am Ende.
 - Titel aus dem Ordnernamen: `2025 Anja` → „Anja“, 2025; `2026 11` → „November“, 2026; `sonst` → „Sonstiges“.
 - **Originale (`Bilder/`) nie ins Repo** – nur die Webfassungen unter `seite/alben/` (erzeugt, nicht von Hand ändern).
+- **Neue Alben kommen über `eingang/`** (nur lokal, nicht im Repo): Ordner `eingang/<Jahr> <Titel>` mit JPGs
+  (Vorlage `eingang/_vorlage/`), dann `node album-neu.mjs eingang/<Ordner> --probe` und ohne `--probe` übernehmen –
+  verschiebt nach `Bilder/<Ordner>/`, ergänzt bestehende Alben, überschreibt keine Originale, Quelle wandert nach
+  `eingang/erledigt/`. Danach `./veroeffentlichen.sh "Album … ergänzt"`.
+- Webfassungen: Farben werden nach sRGB umgerechnet (Adobe RGB/P3 sonst blass), danach alle Metadaten entfernt.
 - Oberfläche: `seite/index.html`, `seite/app.js`, `seite/style.css` – statisch, ohne Build, ohne Bibliotheken; Stil wie die
   anderen heger.earth-Seiten (dunkle Kopfleiste mit Cockpit-Knopf, Schriftzug FAMILIEN ALBUM, Barlow Condensed in `seite/fonts/`).
 
