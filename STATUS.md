@@ -5,16 +5,16 @@ Alleinige aktuelle Statusquelle dieses registrierten Projekts.
 | Feld | Wert |
 |---|---|
 | Projekt | Photos |
-| Arbeitsstatus | aktiv; Prod (heger.earth/photos/) live aus aabee71, Vorprod mit Qualitätskorrekturen aus 8234cf2. |
-| Letzte Statusaktualisierung | 2026-12-12T21:21:17+01:00 |
-| Zuletzt erledigt | 12.12.2026: Qualitätsprüfung; korrigiert auf Vorprod (8234cf2): 99 Fotos mit Adobe-RGB/P3-Profil nach sRGB umgerechnet (vorher blass), Großansicht schließt per Verlauf-Zurück, Seite dahinter gesperrt. |
-| Nächster Schritt | Korrekturen auf Vorprod durch Ernesto abnehmen lassen und auf Anweisung nach prod freigeben (./veroeffentlichen.sh --freigeben 8234cf2). |
+| Arbeitsstatus | aktiv; Vorprod (heger.earth/vorprod/photos/) und Prod (heger.earth/photos/) live aus e42a7d3. |
+| Letzte Statusaktualisierung | 2026-12-13T07:34:01+01:00 |
+| Zuletzt erledigt | 13.12.2026: e42a7d3 auf Anweisung Ernestos nach prod freigegeben – Farbkorrektur (99 Fotos nach sRGB), Großansicht-Korrekturen, veroeffentlichen.sh wartet bis 20 Min. |
+| Nächster Schritt | Kein offener Schritt – alles Beauftragte ist erledigt. |
 | Offene Entscheidung | keine |
 | Inhaltsstand | geprüft: 10 Alben mit 226 Fotos aus Bilder/, Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
-| Prüfstand | geprüft: Vorprod-Deploy 49020706405 erfolgreich, version.json bestätigt 8234cf2; Großansicht lokal im Browser getestet. |
-| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus aabee71 (Branch prod); Vorprod aus 8234cf2 noch nicht freigegeben. |
+| Prüfstand | geprüft: Prod-Deploy 49077103112 erfolgreich; Prod HTTP 200, version.json bestätigt e42a7d3, Stichprobe neue Fotos live. |
+| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus e42a7d3 (Branch prod); Vorprod https://www.heger.earth/vorprod/photos/. |
 | Site-Projekt-ID | GitHub ernesto-earth/photos |
-| Site-Version | Prod aabee71 (version.json d14bf4c); Vorprod 8234cf2 / 2026-12-12T20:11:46.668Z |
+| Site-Version | Commit e42a7d3 / 2026-12-13T06:31:56.539Z (Prod) |
 | Site-URL | http://heger.earth/photos/ |
 | Zuletzt aktualisiert durch | Claude Code |
 
