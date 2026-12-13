@@ -9,6 +9,9 @@ Regeln:
 - Fotos = alle .jpg/.jpeg in diesem Ordner, auch in Unterordnern – außer in alten Galerie-Exporten
   (Ordner "images", "assets"). Andere Formate (TIFF, RAW, Video, PDF) werden ignoriert.
 - Reihenfolge im Album: nach Dateiname. Reihenfolge der Alben: neuestes Jahr zuerst.
+- Ordner, die mit "_" beginnen (z. B. Bilder/_entfernt/), sind keine Alben und erscheinen nicht.
+- Drehungen stehen in Bilder/<Album>/_drehen.json ({"<Datei relativ zum Album>": 90|180|270}, im Uhrzeigersinn);
+  das Original bleibt unverändert. Gepflegt von fotos.py (Aufträge aus dem Cockpit).
 - Ausgabe: seite/alben/<album>/gross/<foto>.jpg (2000 px) und …/klein/<foto>.jpg (640 px),
   gedreht nach EXIF, Farben in sRGB umgerechnet und OHNE Metadaten (kein GPS, keine Kameradaten). Dazu seite/alben.json.
 """
@@ -65,6 +68,35 @@ def fotos_im_album(ordner):
     return pfade
 
 
+DREHEN = "_drehen.json"
+
+
+def drehungen(ordner):
+    """Drehungen eines Albums: {relativer Pfad: Grad im Uhrzeigersinn}."""
+    p = os.path.join(ordner, DREHEN)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return {k: int(v) % 360 for k, v in json.load(f).items() if int(v) % 360}
+
+
+def ist_album(ordner):
+    return os.path.isdir(os.path.join(QUELLE, ordner)) and not ordner.startswith((".", "_"))
+
+
+def album_fotos(ordner):
+    """[(datei-id, Pfad des Originals)] eines Albumordners – dieselbe Zuordnung wie auf der Seite."""
+    fotos, vergeben = [], set()
+    for q in fotos_im_album(os.path.join(QUELLE, ordner)):
+        datei = kennung(os.path.splitext(os.path.basename(q))[0])
+        n, basis = 2, datei
+        while datei in vergeben:
+            datei, n = f"{basis}-{n}", n + 1
+        vergeben.add(datei)
+        fotos.append((datei, q))
+    return fotos
+
+
 def aufnahmezeit(bild):
     exif = bild.getexif()
     wert = exif.get_ifd(0x8769).get(36867) or exif.get(306)
@@ -91,10 +123,12 @@ def nach_srgb(bild):
 
 
 def verarbeiten(auftrag):
-    quelle, ziele = auftrag
+    quelle, ziele, grad = auftrag
     with Image.open(quelle) as bild:
         zeit = aufnahmezeit(bild)
         bild = nach_srgb(ImageOps.exif_transpose(bild))
+        if grad:
+            bild = bild.rotate(-grad, expand=True)  # rotate() dreht gegen den Uhrzeigersinn
         breite, hoehe = bild.size
         for art, (kante, qualitaet) in GROESSEN.items():
             kopie = bild.copy()
@@ -117,26 +151,25 @@ def main():
 
     alben, auftraege, behalten = [], [], set()
     for ordner in sorted(os.listdir(QUELLE)):
-        pfad = os.path.join(QUELLE, ordner)
-        if not os.path.isdir(pfad) or ordner.startswith("."):
+        if not ist_album(ordner):
             continue
+        pfad = os.path.join(QUELLE, ordner)
         aid = kennung(ordner)
         name, jahr = titel(ordner)
-        fotos, vergeben = [], set()
-        for q in fotos_im_album(pfad):
-            datei = kennung(os.path.splitext(os.path.basename(q))[0])
-            n, basis = 2, datei
-            while datei in vergeben:
-                datei, n = f"{basis}-{n}", n + 1
-            vergeben.add(datei)
+        drehen = drehungen(pfad)
+        fotos = []
+        for datei, q in album_fotos(ordner):
+            grad = drehen.get(os.path.relpath(q, pfad), 0)
             ziele = {art: os.path.join(ZIEL, aid, art, datei + ".jpg") for art in GROESSEN}
             behalten.update(ziele.values())
             frisch = all(os.path.exists(z) and os.path.getmtime(z) >= os.path.getmtime(q) for z in ziele.values())
             eintrag = {"datei": datei}
-            if frisch and (aid, datei) in alt:
+            if frisch and (aid, datei) in alt and alt[(aid, datei)].get("grad", 0) == grad:
                 eintrag.update({k: alt[(aid, datei)][k] for k in ("zeit", "b", "h")})
             else:
-                auftraege.append((eintrag, (q, ziele)))
+                auftraege.append((eintrag, (q, ziele, grad)))
+            if grad:
+                eintrag["grad"] = grad
             fotos.append(eintrag)
         if fotos:
             alben.append({"id": aid, "ordner": ordner, "titel": name, "jahr": jahr, "fotos": fotos})
