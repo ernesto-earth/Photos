@@ -5,21 +5,22 @@ Alleinige aktuelle Statusquelle dieses registrierten Projekts.
 | Feld | Wert |
 |---|---|
 | Projekt | Photos |
-| Arbeitsstatus | aktiv; COS-049 live – main und prod inhaltlich auf demselben Stand (7fe37a9). |
-| Letzte Statusaktualisierung | 2026-12-13T11:28:25+01:00 |
-| Zuletzt erledigt | 13.12.2026: COS-049 live – Titelbild von „Bibione 2021“ auf Foto img-0215 (Nr. 16) gesetzt, direkt live per E-045, Commit 7fe37a9. |
+| Arbeitsstatus | aktiv; COS-050 live – main und prod inhaltlich auf demselben Stand (9049b4e). |
+| Letzte Statusaktualisierung | 2026-12-13T11:38:45+01:00 |
+| Zuletzt erledigt | 13.12.2026: COS-050 live – Titelbild von „Weihnacht 2020“ auf Foto dsc-9926 (Nr. 3) gesetzt, direkt live per E-045, Commit 9049b4e. |
 | Nächster Schritt | Kein offener Schritt – alles Beauftragte ist erledigt. |
 | Offene Entscheidung | keine |
-| Inhaltsstand | veröffentlicht: 10 Alben mit 178 Fotos aus Bilder/ (COS-049: Titelbild für „Bibione 2021“ auf img-0215 gesetzt), Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
-| Prüfstand | geprüft: Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos); Deploy-Action 49098180704 erfolgreich, Prod HTTP 200, version.json bestätigt 7fe37a9. |
-| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus 7fe37a9 (Branch prod); Vorprod https://www.heger.earth/vorprod/photos/. |
+| Inhaltsstand | veröffentlicht: 10 Alben mit 178 Fotos aus Bilder/ (COS-050: Titelbild für „Weihnacht 2020“ auf dsc-9926 gesetzt), Webfassungen in sRGB und ohne Metadaten (seite-pruefen.mjs bestanden). |
+| Prüfstand | geprüft: Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos); Deploy-Action 49099205214 erfolgreich, Prod HTTP 200, version.json bestätigt 9049b4e. |
+| Site-Stand | veröffentlicht: https://www.heger.earth/photos/ aus 9049b4e (Branch prod); Vorprod https://www.heger.earth/vorprod/photos/. |
 | Site-Projekt-ID | GitHub ernesto-earth/photos |
-| Site-Version | Commit 7fe37a9 / 2026-12-13T10:26:14.868Z (Prod) |
+| Site-Version | Commit 9049b4e / 2026-12-13T10:37:19.398Z (Prod) |
 | Site-URL | http://heger.earth/photos/ |
 | Zuletzt aktualisiert durch | Hermes |
 
 ## Belege
 
+- 13.12.2026: COS-050 live (Hermes): Titelbild von Album „Weihnacht 2020“ (Album-ID 2020-weihnacht, Ordner „2020 Weihnacht“) auf Foto dsc-9926 (Nr. 3, DSC_9926.jpg) gesetzt – `python3 fotos.py titelbild 2020-weihnacht dsc-9926` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2020 Weihnacht/_titelbild.txt enthält jetzt DSC_9926.jpg, zuvor dsc-9938 aus COS-047). Build und seite-pruefen.mjs bestanden (10 Alben, 178 Fotos). Commit 9049b4e direkt live per E-045 (prod → 9049b4e), Deploy-Action 49099205214 success, Prod HTTP 200, version.json bestätigt 9049b4ebc7eb8eea904d5d8f2d918f1cf55f3f00 (deployed_at 2026-12-13T10:37:19Z). Live-alben.json bestätigt: 2020-weihnacht → titelbild dsc-9926 bei 13 Fotos. Album-Link: http://heger.earth/photos/#/2020-weihnacht.
 - 13.12.2026: COS-049 live (Hermes): Titelbild von Album „Bibione 2021“ (Album-ID 2021-bibione, Ordner „2021 Bibione“) auf Foto img-0215 (Nr. 16, Datei Bibione/IMG_0215.jpg im Albumordner) gesetzt – `python3 fotos.py titelbild 2021-bibione img-0215` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2021 Bibione/_titelbild.txt enthält „Bibione/IMG_0215.jpg“). Erster Aufruf des Veröffentlichungsskripts scheiterte an einem Shell-Anführungsfehler (nichts verändert, nichts committet); Wiederholung mit korrekt gesetztener Meldung erfolgreich. Commit 7fe37a9 direkt live per E-045 (prod → 7fe37a9), Deploy-Action 49098180704 success, Prod HTTP 200, version.json bestätigt 7fe37a97ce6097bec12ab7194f1f41c7133f0312 (deployed_at 2026-12-13T10:26:14Z). Live-alben.json bestätigt: 2021-bibione → titelbild img-0215 bei 25 Fotos (Titelbilder jetzt bei 2020-weihnacht, 2021-bibione und 2026-erstkommunion). Album-Link: http://heger.earth/photos/#/2021-bibione.
 - 13.12.2026: COS-048 live (Hermes): Titelbild von Album „Erstkommunion 2026“ (Album-ID 2026-erstkommunion, Ordner „2026 Erstkommunion“) auf Foto dsc02235 (Nr. 12, DSC02235.jpg) gesetzt – `python3 fotos.py titelbild 2026-erstkommunion dsc02235` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2026 Erstkommunion/_titelbild.txt enthält „2026 Erstkommunion /DSC02235.jpg“). Commit 91b17c5 direkt live per E-045 (prod → 91b17c5), Deploy-Action 49096851577 success, Prod HTTP 200, version.json bestätigt 91b17c546eab6a4cc13e87307ea698a23b4216ee (deployed_at 2026-12-13T10:12:07Z). Live-alben.json bestätigt: 2026-erstkommunion → titelbild dsc02235 (Titelbilder jetzt bei 2020-weihnacht und 2026-erstkommunion). Album-Link: http://heger.earth/photos/#/2026-erstkommunion.
 - 13.12.2026: COS-047 live (Hermes): Titelbild von Album „Weihnacht 2020“ (Album-ID 2020-weihnacht, Ordner „2020 Weihnacht“) auf Foto dsc-9938 (Nr. 4, DSC_9938.jpg) gesetzt – `python3 fotos.py titelbild 2020-weihnacht dsc-9938` (Probe hatte das Foto bestätigt, danach echte Ausführung; Bilder/2020 Weihnacht/_titelbild.txt enthält DSC_9938.jpg). Commit 4b70fda direkt live per E-045 (prod → 4b70fda), Deploy-Action 49095909629 success, Prod HTTP 200, version.json bestätigt 4b70fda4feb5bc62f74442b513e3dcd6214c59aa (deployed_at 2026-12-13T10:01:55Z). Live-alben.json bestätigt: 2020-weihnacht → titelbild dsc-9938 (einziges Album mit Titelbild). Album-Link: http://heger.earth/photos/#/2020-weihnacht.
